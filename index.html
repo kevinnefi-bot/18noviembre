@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Primer Mes — Felizz 1er mesaversario haha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="transition-curtain" class="serif">Cargando nuestra historia...</div>
+  <div class="reading-progress" aria-hidden="true">
+    <span id="reading-progress-fill"></span>
+  </div>
+
+  <!-- ACTO 0: BIENVENIDA -->
+  <section id="scene-intro" class="scene active">
+    <div class="intro-decorations" aria-hidden="true">
+      <span class="intro-decor intro-decor-heart intro-decor-one">♥</span>
+      <span class="intro-decor intro-decor-flower intro-decor-two">✿</span>
+      <span class="intro-decor intro-decor-star intro-decor-three">✦</span>
+      <span class="intro-decor intro-decor-heart intro-decor-four">♡</span>
+      <span class="intro-decor intro-decor-flower intro-decor-five">❀</span>
+      <span class="intro-decor intro-decor-star intro-decor-six">✧</span>
+    </div>
+    <div class="intro-card">
+      <span class="pill">Nuestro Primer Mes · 18 de noviembre</span>
+      <h1 class="serif">Felizz 1er mesaversario haha</h1>
+      <p>Una feria nocturna hecha código para llegar hasta ti, subir al cohete y abrir este scrapbook.</p>
+      <button class="btn-primary" id="start-game-btn">Iniciar juego · Level 1</button>
+    </div>
+  </section>
+
+  <!-- ACTO 1: JUEGO FERIA NOCTURNA -->
+  <section id="scene-game" class="scene">
+    <div class="game-shell">
+      <div class="game-hud">
+        <div class="hud-group">
+          <strong>Nivel 1 · Castillo de los recuerdos</strong>
+          <span id="hud-floor">Altura 0 / 10</span>
+          <span id="hud-hearts">♥ 0</span>
+        </div>
+        <div class="hud-msg" id="hud-msg">Mueve con ← → y salta con ↑ o Espacio hasta el castillo</div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="960" height="600"></canvas>
+      </div>
+
+      <div class="touch-controls">
+        <div class="touch-pad">
+          <button class="touch-btn" data-key="ArrowLeft">←</button>
+          <button class="touch-btn" data-key="ArrowRight">→</button>
+        </div>
+        <div class="touch-pad">
+          <button class="touch-btn" data-key="ArrowUp" aria-label="Saltar">↑ Saltar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTO 2: COHETE Y ESTRELLAS 3D -->
+  <section id="scene-rocket" class="scene">
+    <canvas id="space-canvas"></canvas>
+    <div class="rocket-overlay">
+      <div class="big-heart">♥</div>
+      <div class="rocket-caption serif" id="rocket-caption">Viajando a nuestros recuerdos...</div>
+    </div>
+  </section>
+
+  <!-- ACTO 3: SCRAPBOOK -->
+  <section id="scene-scrapbook" class="scene">
+    <div class="container">
+      <div class="envelope-stage" id="envelope-stage">
+      <div class="envelope-box" id="open-envelope-btn" role="button" tabindex="0" aria-label="Arrastra para girar la carta en 3D o toca para abrir" aria-expanded="false">
+          <div class="envelope-letter" aria-hidden="true"></div>
+          <div class="envelope-flap" aria-hidden="true"></div>
+          <div class="wax-seal">♥</div>
+        </div>
+      <p class="serif" style="font-size: 1.5rem; color: var(--wine);">Arrastra para girar en 360° · Toca el sello para abrir tu carta</p>
+      </div>
+
+      <div class="scrapbook-content" id="scrapbook-content">
+        <div class="paper-card counter-card">
+          <span class="pill">Contador en vivo</span>
+          <h2 class="serif counter-title">Contando el tiempo que llevamos juntos</h2>
+          <p class="counter-start">Desde el 18 de noviembre a las 21:08</p>
+          <div class="counter-grid">
+            <div class="counter-box"><strong id="c-days">0</strong><span>Días</span></div>
+            <div class="counter-box"><strong id="c-hours">0</strong><span>Horas</span></div>
+            <div class="counter-box"><strong id="c-mins">0</strong><span>Min</span></div>
+            <div class="counter-box"><strong id="c-secs">0</strong><span>Seg</span></div>
+          </div>
+        </div>
+
+        <div class="paper-card music-card" id="music-card">
+          <div class="music-card-inner">
+            <header class="music-card-header">
+              <p class="music-kicker"><span aria-hidden="true">✦</span> NUESTRA CANCIÓN <span aria-hidden="true">✦</span></p>
+              <h2 class="serif">La música que suena en mi cabeza <span>cuando estoy contigo</span></h2>
+              <p class="music-intro">Un pequeño rincón para volver a sentir este momento, cada vez que quieras.</p>
+            </header>
+
+            <div class="music-player-shell">
+              <div class="music-artwork" aria-hidden="true">
+                <span class="music-art-orbit"></span>
+                <div class="vinyl-player" id="vinyl-player">
+                  <div class="vinyl-disc" id="vinyl-disc">WITH YOU</div>
+                  <div class="tonearm"><span></span></div>
+                </div>
+                <span class="music-art-note">♫</span>
+                <span class="music-art-sparkle">✧</span>
+              </div>
+
+              <div class="music-player-controls">
+                <div class="music-track-header">
+                  <span class="music-track-chip"><span class="music-live-dot" aria-hidden="true"></span> TU CANCIÓN</span>
+                  <h3 class="serif" id="song-title">With You</h3>
+                  <p id="song-artist">Oliver Tree</p>
+                </div>
+                <audio id="music-audio" preload="none" src="assets/audio/Oliver%20Tree%20-%20With%20You%20%5BMusic%20Video%5D.mp3">
+                  Tu navegador no puede reproducir audio.
+                </audio>
+
+                <div class="music-timeline">
+                  <span id="music-current-time">0:00</span>
+                  <input id="music-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Posición de la canción" disabled />
+                  <span id="music-duration">--:--</span>
+                </div>
+
+                <div class="music-control-row">
+                  <button class="music-play-btn" id="music-play-btn" type="button" aria-label="Reproducir With You" aria-controls="music-audio">
+                    <span id="music-play-icon" aria-hidden="true">▶</span>
+                  </button>
+                  <p class="music-player-message" id="music-player-message" role="status" aria-live="polite">
+                    Cargando tu canción...
+                  </p>
+                  <label class="music-volume-control">
+                    <span aria-hidden="true">♫</span>
+                    <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volumen" />
+                  </label>
+                </div>
+              </div>
+            </div>
+            <p class="music-card-footnote">Hecho para escucharlo contigo <span aria-hidden="true">♡</span></p>
+          </div>
+        </div>
+
+        <div class="letter-stage">
+          <div class="letter-touch-hints" aria-hidden="true">
+            <span class="letter-touch-hint hint-top-left">↘ TOUCH IT</span>
+            <span class="letter-touch-hint hint-top-center">↓ TOUCH IT</span>
+            <span class="letter-touch-hint hint-top-right">↙ TOUCH IT</span>
+            <span class="letter-touch-hint hint-left-center">→ TOUCH IT</span>
+            <span class="letter-touch-hint hint-right-center">← TOUCH IT</span>
+            <span class="letter-touch-hint hint-bottom-left">↗ TOUCH IT</span>
+            <span class="letter-touch-hint hint-bottom-center">↑ TOUCH IT</span>
+            <span class="letter-touch-hint hint-bottom-right">↖ TOUCH IT</span>
+          </div>
+          <div class="paper-card letter-card" id="letter-card">
+            <button class="letter-touch-trigger" id="open-letter-btn" type="button" aria-label="Abrir la carta a pantalla completa" aria-haspopup="dialog"></button>
+            <h2 class="serif" style="font-size: 2.3rem; color: var(--wine);" id="letter-greeting">Meu Amorr</h2>
+            <div class="letter-text" id="letter-body"></div>
+          </div>
+        </div>
+
+        <div class="paper-card memories-card">
+          <h2 class="serif" style="font-size: 2.3rem; color: var(--wine);">Primer nivel desbloqueado</h2>
+          <div class="polaroid-grid" id="grid-6-photos"></div>
+        </div>
+
+        <div class="paper-card favorite-card">
+          <h2 class="serif" style="font-size: 2.3rem; color: var(--wine);">My favorite person</h2>
+          <div class="polaroid-grid" id="grid-4-photos" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));"></div>
+        </div>
+
+        <div class="paper-card vouchers-card">
+          <h2 class="serif" style="font-size: 2.3rem; color: var(--wine);">Vales del amor</h2>
+          <div class="vouchers-grid" id="vouchers-grid"></div>
+        </div>
+
+        <div class="paper-card final-closing">
+          <h2>Gracias por todoo</h2>
+          <div style="margin-top: 24px;">
+            <button class="btn-primary" id="open-video-btn">Ver el video</button>
+          </div>
+          <p class="final-love-note">I love U ♡</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO LIGHTBOX -->
+  <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button class="lightbox-close" id="close-photo-lightbox" type="button" aria-label="Cerrar foto">×</button>
+    <div class="photo-lightbox-stars" aria-hidden="true">
+      <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+      <span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+    </div>
+    <figure>
+      <img id="lightbox-photo" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <div class="letter-lightbox" id="letter-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="expanded-letter-greeting">
+    <button class="letter-lightbox-close" id="close-letter-lightbox" type="button" aria-label="Salir de la carta"><span aria-hidden="true">×</span> Salir de la carta</button>
+    <article class="letter-expanded-card">
+      <h2 class="serif" id="expanded-letter-greeting"></h2>
+      <div class="letter-text" id="expanded-letter-body"></div>
+      <figure class="expanded-letter-photo">
+        <img src="assets/photos/carta-recuerdo.png" alt="Ilustración de Nefi y Malena en la feria" />
+      </figure>
+    </article>
+  </div>
+
+  <div class="voucher-reveal" id="voucher-reveal" aria-hidden="true">
+    <section class="voucher-reveal-card" role="dialog" aria-modal="true" aria-labelledby="voucher-reveal-title">
+      <button class="voucher-reveal-close" id="close-voucher-reveal" type="button" aria-label="Cerrar vale">×</button>
+      <span class="voucher-reveal-ornament" aria-hidden="true">✦　♡　✦</span>
+      <p class="voucher-reveal-kicker" id="voucher-reveal-status">Un vale especial</p>
+      <h2 class="serif" id="voucher-reveal-title"></h2>
+      <p class="voucher-reveal-copy" id="voucher-reveal-copy"></p>
+      <span class="voucher-reveal-stamp" id="voucher-reveal-stamp">Con amor</span>
+      <div class="voucher-confirm-actions" id="voucher-confirm-actions">
+        <button class="voucher-cancel-btn" id="voucher-cancel-btn" type="button">No, gracias</button>
+        <button class="btn-primary voucher-confirm-btn" id="voucher-confirm-btn" type="button">Sí, canjear</button>
+      </div>
+      <form class="voucher-schedule-form" id="voucher-schedule-form" hidden>
+        <div class="voucher-schedule-fields">
+          <label for="voucher-date">Día y fecha
+            <input id="voucher-date" type="date" required />
+          </label>
+          <label for="voucher-time">Hora
+            <input id="voucher-time" type="time" required />
+          </label>
+        </div>
+        <button class="btn-primary voucher-reveal-action" type="submit">Enviar a WhatsApp</button>
+      </form>
+      <a class="voucher-whatsapp-link" id="voucher-whatsapp-link" target="_blank" rel="noopener noreferrer" hidden>Si no se abrió, toca aquí para ir a WhatsApp</a>
+    </section>
+  </div>
+
+  <!-- MODAL EDITAR -->
+  <div class="modal-backdrop" id="edit-modal">
+    <div class="modal-card">
+      <h3 class="serif" style="font-size: 2rem; color: var(--wine); margin-bottom: 14px;">Personalizar</h3>
+      <div class="field">
+        <label>Saludo de la carta</label>
+        <input id="input-greeting" type="text" />
+      </div>
+      <div class="field">
+        <label>Carta</label>
+        <textarea id="input-letter" rows="7"></textarea>
+      </div>
+      <div class="field video-file-note">
+        <label>Video final</label>
+        <p>Usa un MP4 H.264 con audio MP3 para evitar el aviso AAC en la previsualización. El audio se sincroniza también desde <code>assets/video/video-audio.mp3</code>.</p>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
+        <button class="touch-btn" style="color:var(--ink); background:#eee;" id="close-edit-btn">Cerrar</button>
+        <button class="btn-primary" id="save-edit-btn" style="padding:10px 22px;">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VIDEO -->
+  <div class="modal-backdrop" id="video-modal">
+    <div class="modal-card video-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 class="serif" style="font-size:1.9rem; color:var(--wine);">Nuestro video</h3>
+        <button class="touch-btn" style="color:var(--ink); background:#eee; padding:6px 14px;" id="close-video-btn">✕</button>
+      </div>
+      <div class="video-stage">
+        <div class="video-stage-decorations" aria-hidden="true">
+          <span class="video-decor-star video-decor-one">✦</span>
+          <span class="video-decor-flower video-decor-two">✿</span>
+          <span class="video-decor-balloon video-decor-three">🎈</span>
+          <span class="video-decor-flower video-decor-four">❀</span>
+          <span class="video-decor-star video-decor-five">✧</span>
+          <span class="video-decor-balloon video-decor-six">🎈</span>
+          <span class="video-decor-star video-decor-seven">✦</span>
+        </div>
+        <div id="video-player-container" class="video-player-container">
+          <p id="video-player-message" role="status" aria-live="polite">Cargando nuestro video...</p>
+          <video id="final-video" controls playsinline preload="metadata" hidden></video>
+        </div>
+        <button class="video-sound-btn" id="play-video-sound-btn" type="button" hidden>▶ Reproducir con sonido</button>
+        <label class="video-audio-volume" id="video-audio-volume-wrap" for="video-audio-volume" hidden>
+          <span>🔊 Volumen del audio</span>
+          <input id="video-audio-volume" type="range" min="0" max="1" step="0.05" value="1" />
+        </label>
+        <audio id="final-video-audio" preload="auto" hidden></audio>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/space.js"></script>
+  <script src="js/scrapbook.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
